@@ -1,11 +1,16 @@
 import mongoose from "mongoose";
+
 const connectDB = async () => {
+  if (mongoose.connection.readyState >= 1) return;
+
   try {
-    const conn = await mongoose.connect(`mongodb://localhost:27017/chai`);
-   
+    const conn = await mongoose.connect(process.env.MONGODB_URI);
+    
+    return conn;
   } catch (error) {
-    console.error(error.message);
-    process.exit(1);
+    
+    throw error; // important
   }
-}
+};
+
 export default connectDB;

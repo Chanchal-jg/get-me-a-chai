@@ -12,30 +12,62 @@ const handler = NextAuth({
       clientSecret: process.env.GITHUB_SECRET,
     }),
   ],
-  callbacks: {
-    async signIn({ user, account, profile, email, credentials }) {
+ callbacks: {
+  async signIn({ user, account }) {
+    try {
+      
+
       if (account.provider === "github") {
-        await connectDB()
-        const currentUser = await User.findOne({ email: user.email })
-        // If the user doesn't exist, create a new user
+        await connectDB();
+      
+
+        const currentUser = await User.findOne({
+          email: user.email,
+        });
+
+       
+
         if (!currentUser) {
-          const newUser = new User({
+         
+
+          await User.create({
             email: user.email,
             name: user.name,
-            username: user.email.split("@")[0]
-          })
-          await newUser.save()
+            username: user.email.split("@")[0],
+          });
+
+         
         }
+
        
-        return true
+        return true;
       }
-    }, async session({ session, user, token }) {
-      
-      const dbUser = await User.findOne({ email: session.user.email })
-      session.user.username = dbUser.username
-      return session
+    } catch (error) {
+     
+      return false;
     }
-  }
+  },
+
+  async session({ session }) {
+    try {
+      await connectDB();
+
+      const dbUser = await User.findOne({
+        email: session.user.email,
+      });
+
+
+      if (dbUser) {
+        session.user.username = dbUser.username;
+      }
+
+      return session;
+    } catch (error) {
+     
+      return session;
+    }
+  },
+}
 },)
 
 export { handler as GET, handler as POST }

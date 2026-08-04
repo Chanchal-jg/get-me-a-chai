@@ -16,7 +16,8 @@ const geistMono = Geist_Mono({
 
 export const metadata = {
   title: "Get me a chai- Crowd funding platform for tea lovers",
-  description: "Get me a chai is a crowd funding platform for tea lovers. We are on a mission to connect tea lovers with tea makers and help them grow their businesses. We believe that tea is not just a beverage, but a culture and a way of life. Join us in our journey to make the world a better place, one cup of tea at a time.",
+  description:
+    "Get me a chai is a crowd funding platform for tea lovers. We are on a mission to connect tea lovers with tea makers and help them grow their businesses. We believe that tea is not just a beverage, but a culture and a way of life. Join us in our journey to make the world a better place, one cup of tea at a time.",
 };
 
 export default function RootLayout({ children }) {
@@ -31,7 +32,6 @@ export default function RootLayout({ children }) {
           <Footer />
         </SessionWrapper>
       </body>
-
     </html>
   );
 }

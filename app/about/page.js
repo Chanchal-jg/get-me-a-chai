@@ -38,9 +38,7 @@ const About = () => {
           <div className="grid md:grid-cols-3 gap-8">
             <div className="bg-slate-800 rounded-xl p-6 shadow-lg hover:scale-105 transition">
               <div className="text-4xl mb-4">☕</div>
-              <h3 className="text-xl font-semibold mb-2">
-                Simple Donations
-              </h3>
+              <h3 className="text-xl font-semibold mb-2">Simple Donations</h3>
               <p className="text-slate-400">
                 Support your favorite creators instantly without complicated
                 subscriptions.
@@ -49,9 +47,7 @@ const About = () => {
 
             <div className="bg-slate-800 rounded-xl p-6 shadow-lg hover:scale-105 transition">
               <div className="text-4xl mb-4">🔒</div>
-              <h3 className="text-xl font-semibold mb-2">
-                Secure Payments
-              </h3>
+              <h3 className="text-xl font-semibold mb-2">Secure Payments</h3>
               <p className="text-slate-400">
                 Payments are processed securely through Razorpay, ensuring safe
                 transactions.
@@ -60,9 +56,7 @@ const About = () => {
 
             <div className="bg-slate-800 rounded-xl p-6 shadow-lg hover:scale-105 transition">
               <div className="text-4xl mb-4">💙</div>
-              <h3 className="text-xl font-semibold mb-2">
-                Community Support
-              </h3>
+              <h3 className="text-xl font-semibold mb-2">Community Support</h3>
               <p className="text-slate-400">
                 Fans can leave encouraging messages while supporting creators
                 they love.
@@ -74,9 +68,7 @@ const About = () => {
 
       {/* Tech Stack */}
       <section className="container mx-auto px-6 py-16">
-        <h2 className="text-3xl font-bold text-center mb-10">
-          Built With
-        </h2>
+        <h2 className="text-3xl font-bold text-center mb-10">Built With</h2>
 
         <div className="flex flex-wrap justify-center gap-4">
           {[
@@ -108,9 +100,9 @@ const About = () => {
             creative community together.
           </p>
           <Link href={"/login"}>
-          <button className="bg-white text-black px-8 py-3 rounded-lg font-semibold hover:bg-slate-200 transition">
-            Start Supporting
-          </button>
+            <button className="bg-white text-black px-8 py-3 rounded-lg font-semibold hover:bg-slate-200 transition">
+              Start Supporting
+            </button>
           </Link>
         </div>
       </section>
@@ -121,5 +113,5 @@ const About = () => {
 export default About;
 
 export const metadata = {
-  title:"About-Get Me A Chai",
-}
+  title: "About-Get Me A Chai",
+};
